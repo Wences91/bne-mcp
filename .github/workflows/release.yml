@@ -1,6 +1,10 @@
 name: Release
 
+# Builds bne-mcp.mcpb and attaches it to the release. It runs when a release
+# is published on GitHub or when a version tag is pushed.
 on:
+  release:
+    types: [published]
   push:
     tags: ['v*']
 
@@ -10,8 +14,14 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TAG }}
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -20,17 +30,17 @@ jobs:
         run: |
           VERSION=$(node -p "require('./package.json').version")
           MANIFEST=$(node -p "require('./manifest.json').version")
-          if [ "v$VERSION" != "$GITHUB_REF_NAME" ] || [ "$VERSION" != "$MANIFEST" ]; then
-            echo "Tag $GITHUB_REF_NAME, package.json $VERSION and manifest.json $MANIFEST must match"
+          if [ "v$VERSION" != "$TAG" ] || [ "$VERSION" != "$MANIFEST" ]; then
+            echo "Tag $TAG, package.json $VERSION and manifest.json $MANIFEST must match"
             exit 1
           fi
       - run: npm ci
       - run: npm test
       - run: npm run pack
-      - name: Publish the release with the bundle
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Attach the bundle to the release
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/bne-mcp.mcpb \
-            --title "bne-mcp $GITHUB_REF_NAME" \
-            --notes-file .github/release-notes.md
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" dist/bne-mcp.mcpb --clobber
+          else
+            gh release create "$TAG" dist/bne-mcp.mcpb --title "bne-mcp $TAG" --notes-file .github/release-notes.md
+          fi

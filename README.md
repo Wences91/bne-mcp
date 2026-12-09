@@ -80,7 +80,7 @@ Build the server (see Development) and point the client to `dist/paquete/server/
 | `test/` | Tests with real records and responses captured from the BNE services |
 | `scripts/build.mjs` | Bundles the server into one file and prepares the `.mcpb` folder |
 | `manifest.json` | MCP Bundle manifest |
-| `.github/workflows/` | Tests on every push and release of the `.mcpb` for every version tag |
+| `.github/workflows/` | Tests on every push, and the `.mcpb` built and attached to every release |
 
 ## Notes on the BNE services
 
@@ -101,7 +101,7 @@ npm test        # 41 tests, no network needed
 npm run pack    # builds dist/bne-mcp.mcpb
 ```
 
-To publish a new version, update `version` in `package.json` and `manifest.json` and push a tag with the same number (`v1.0.1`). GitHub Actions runs the tests, builds the bundle and attaches it to a new release.
+To publish a new version, update `version` in `package.json` and `manifest.json` and publish a release on GitHub with the same number as its tag (`v1.0.1`). GitHub Actions runs the tests, builds the bundle and attaches it to the release.
 
 ## How to cite
 
