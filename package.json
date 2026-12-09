@@ -1,0 +1,36 @@
+{
+  "name": "bne-mcp",
+  "version": "1.0.0",
+  "description": "Servidor MCP no oficial para consultar el catálogo y los datos enlazados de la Biblioteca Nacional de España",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.mjs",
+    "pack": "node scripts/build.mjs && mcpb pack dist/paquete dist/bne-mcp.mcpb"
+  },
+  "author": "Wenceslao Arroyo-Machado",
+  "license": "GPL-3.0-or-later",
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "fast-xml-parser": "^5.12.1",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wences91/bne-mcp.git"
+  },
+  "homepage": "https://github.com/Wences91/bne-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/Wences91/bne-mcp/issues"
+  },
+  "private": true
+}

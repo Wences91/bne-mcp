@@ -1,0 +1,94 @@
+{
+  "manifest_version": "0.3",
+  "name": "bne-mcp",
+  "display_name": "Biblioteca Nacional de España (no oficial)",
+  "version": "1.0.0",
+  "description": "Consulta el catálogo de la Biblioteca Nacional de España y datos.bne.es: registros, recuentos, autoridades, obras y ediciones.",
+  "long_description": "Extensión no oficial que conecta Claude con los servicios abiertos de la Biblioteca Nacional de España (BNE).\n\n**Catálogo bibliográfico.** Más de 6 millones de registros del servidor SRU de catalogo.bne.es, actualizados al día. Permite buscar por título, autor, materia, ISBN, depósito legal, CDU, lengua, años y tipo de material. Da fichas completas con ejemplares y signaturas, MARC21, Dublin Core y MODS, recuentos desglosados por año, década, lengua o acceso digital, y consultas CQL avanzadas con sus 444 índices.\n\n**datos.bne.es.** Autoridades de personas y entidades con género, lugares, profesiones e identificadores VIAF, ISNI y Wikidata. Obras con todas sus ediciones y traducciones. Consultas SPARQL.\n\nNo necesita clave ni configuración. No está desarrollada ni respaldada por la BNE.",
+  "author": {
+    "name": "Wenceslao Arroyo-Machado",
+    "url": "https://orcid.org/0000-0001-9437-8757"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wences91/bne-mcp"
+  },
+  "homepage": "https://github.com/Wences91/bne-mcp",
+  "documentation": "https://github.com/Wences91/bne-mcp#readme",
+  "support": "https://github.com/Wences91/bne-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.cjs"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "bne_buscar_catalogo",
+      "description": "Busca registros en el catálogo de la BNE con filtros (título, autor, materia, ISBN, años, lengua, tipo...)"
+    },
+    {
+      "name": "bne_obtener_registro",
+      "description": "Ficha completa de uno o varios registros, también en MARC legible, MARCXML, Dublin Core o MODS"
+    },
+    {
+      "name": "bne_contar_registros",
+      "description": "Cuenta registros y los desglosa por año, década, lengua, tipo o acceso digital"
+    },
+    {
+      "name": "bne_consulta_cql",
+      "description": "Consulta CQL avanzada con los 444 índices del catálogo"
+    },
+    {
+      "name": "bne_indices_cql",
+      "description": "Lista y busca los índices CQL del catálogo"
+    },
+    {
+      "name": "bne_buscar_autoridades",
+      "description": "Busca personas y entidades en datos.bne.es, también por seudónimos y variantes"
+    },
+    {
+      "name": "bne_obtener_autoridad",
+      "description": "Ficha de autoridad con datos biográficos, identificadores externos y obras"
+    },
+    {
+      "name": "bne_buscar_obras",
+      "description": "Busca obras por título y autor en datos.bne.es"
+    },
+    {
+      "name": "bne_ediciones_obra",
+      "description": "Ediciones y traducciones de una obra con resumen por lengua y década"
+    },
+    {
+      "name": "bne_consulta_sparql",
+      "description": "Consulta SPARQL de lectura al punto de acceso de datos.bne.es"
+    }
+  ],
+  "keywords": [
+    "bne",
+    "biblioteca nacional",
+    "catálogo",
+    "bibliotecas",
+    "bibliometría",
+    "marc21",
+    "sru",
+    "sparql",
+    "datos enlazados"
+  ],
+  "license": "GPL-3.0-or-later",
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

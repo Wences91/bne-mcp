@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/">
+  <version>1.2</version>
+  <numberOfRecords>1</numberOfRecords>
+  <records>
+    <record>
+      <recordSchema>dc</recordSchema>
+      <recordPacking>xml</recordPacking>
+      <recordData>
+        <srw_dc:dc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:srw_dc="info:srw/schema/1/dc-schema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="info:srw/schema/1/dc-schema http://www.loc.gov/standards/sru/resources/dc-schema.xsd">
+          <dc:title>50 años de La familia de Pascual Duarte, de Camilo José Cela [Texto impreso] : [exposición</dc:title>
+          <dc:contributor>Huarte Morton, Fernando 1921-2011</dc:contributor>
+          <dc:contributor>Centro de las Letras Españolas</dc:contributor>
+          <dc:contributor>Fundación Camilo José Cela</dc:contributor>
+          <dc:contributor>Biblioteca Nacional (España)</dc:contributor>
+          <dc:type>text</dc:type>
+          <dc:publisher>[Madrid]</dc:publisher>
+          <dc:publisher>Centro de las Letras Españolas</dc:publisher>
+          <dc:date>D.L. 1992</dc:date>
+          <dc:date>1992</dc:date>
+          <dc:language>spa</dc:language>
+          <dc:subject>860 Cela, Camilo José 7 Familia de Pascual Duarte(064.3)</dc:subject>
+          <dc:subject>Cela, Camilo José 1916-2002</dc:subject>
+          <dc:coverage>Índice</dc:coverage>
+          <dc:identifier>(OCoLC)434539863</dc:identifier>
+          <dc:identifier>(SpMaBN)bimo0000258874</dc:identifier>
+          <dc:identifier>84-7483-844-4</dc:identifier>
+          <dc:identifier>alma:34BNE_INST/bibs/991015550559708606</dc:identifier>
+        </srw_dc:dc>
+      </recordData>
+      <recordIdentifier>991015550559708606</recordIdentifier>
+      <recordPosition>1</recordPosition>
+    </record>
+  </records>
+  <extraResponseData xmlns:xb="http://www.exlibris.com/repository/search/xmlbeans/">
+    <xb:exact>true</xb:exact>
+    <xb:responseDate>2026-12-09T18:05:23+0100</xb:responseDate>
+  </extraResponseData>
+</searchRetrieveResponse>
